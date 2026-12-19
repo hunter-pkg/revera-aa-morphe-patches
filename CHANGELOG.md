@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.3...v1.0.4) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Spotify (Revera-AA):** clarify direct GitHub APK download steps in Morphe ([852e697](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/852e6977a8a4cb073cf628e794fc8abb16908c76))
+
 ## [1.0.3](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.2...v1.0.3) (2026-12-19)
 
 ### 🐛 Bug Fixes
