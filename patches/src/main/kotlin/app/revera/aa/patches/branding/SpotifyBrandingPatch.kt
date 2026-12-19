@@ -3,7 +3,10 @@ package app.revera.aa.patches.branding
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.decode
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import org.w3c.dom.Element
 
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
@@ -101,8 +104,8 @@ val spotifyBrandingPatch = patch(
 
         var foundAppName = false
         val appNameElementPattern = Regex("""<string\b(?=[^>]*\bname\s*=\s*["']app_name["'])[^>]*>""")
-        listDecodableFiles("res/values*/strings.xml").forEach { path ->
-            if (!appNameElementPattern.containsMatchIn(get(path).readText())) return@forEach
+        decode("res/values*/strings.xml").forEach { path ->
+            if (!appNameElementPattern.containsMatchIn(resourceFile(path).readText())) return@forEach
 
             document(path).use { strings ->
                 val resources = strings.getElementsByTagName("string")
@@ -118,7 +121,7 @@ val spotifyBrandingPatch = patch(
         check(foundAppName) { "Revera-AA app_name string was not found" }
 
         fun replace(path: String, content: String, required: Boolean = false) {
-            val file = get(path)
+            val file = resourceFile(path)
             if (file.exists()) file.writeText(content)
             else check(!required) { "$path was not found in Revera-AA" }
         }
