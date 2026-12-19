@@ -146,8 +146,20 @@ val spotifyBrandingPatch = patch(
 
         replace("res/drawable/ic_launcher_background.xml", spotifyBackground, required = true)
         replace("res/drawable/ic_launcher_aa_background.xml", spotifyBackground)
-        replace("res/mipmap-anydpi-v26/ic_launcher.xml", spotifyAdaptiveIcon)
-        replace("res/mipmap-anydpi-v26/ic_launcher_round.xml", spotifyAdaptiveIcon)
+        var patchedIcons = 0
+        decode("res/mipmap*/ic_launcher*.xml").forEach { path ->
+            document(path).use { doc ->
+                if (doc.documentElement?.tagName != "adaptive-icon") return@use
+                (doc.getElementsByTagName("background").item(0) as? Element)
+                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_background")
+                (doc.getElementsByTagName("foreground").item(0) as? Element)
+                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_foreground")
+                (doc.getElementsByTagName("monochrome").item(0) as? Element)
+                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_monochrome")
+                patchedIcons++
+            }
+        }
+        check(patchedIcons > 0) { "Revera-AA adaptive launcher icons were not found" }
         replace("res/drawable/ic_launcher_monochrome.xml", markVector("#FFFFFFFF"))
         replace("res/drawable/msp_ic_notification.xml", spotifyNotification)
     }
