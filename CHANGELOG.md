@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.1...v1.0.2) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Spotify (Revera-AA):** improve Spotify search visibility and harden auto sync ([96285a6](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/96285a6fdaf987b7613aada615a08d1c59566070))
+
 ## [1.0.1](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-19)
 
 ### 🚀 Updated App Support
