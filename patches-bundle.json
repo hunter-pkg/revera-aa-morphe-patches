@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T06:06:32",
-  "description": "## [1.0.1](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-19)\n\n### 🚀 Updated App Support\n\n* target Revera-AA v1.1.5 and auto sync future GitHub releases ([ffd0e50](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/ffd0e50034d32c19f94979e08849c767df8ffeb2))",
-  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
+  "created_at": "2026-12-19T06:32:28",
+  "description": "## [1.0.2](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.1...v1.0.2) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **Spotify (Revera-AA):** improve Spotify search visibility and harden auto sync ([96285a6](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/96285a6fdaf987b7613aada615a08d1c59566070))",
+  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
