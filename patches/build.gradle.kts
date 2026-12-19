@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.revera.aa.patches"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Revera-AA Patches"
+        description = "Spotify branding patches for Revera-AA, an independent Android Auto fork of Revera with extensive bug fixes that also works seamlessly on Android phones."
+        source = "https://github.com/hunter-pkg/revera-aa-morphe-patches"
+        author = "hunter-pkg"
+        contact = "https://github.com/hunter-pkg/revera-aa-morphe-patches/issues"
+        website = "https://hunter-pkg.github.io/Revera-AA/"
         license = "GPLv3"
     }
 }
