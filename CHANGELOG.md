@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.4...v1.0.5) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Spotify (Revera-AA):** patch compiled mipmap-anydpi adaptive launcher icons ([164c99f](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/164c99f49b6d493d09dff9420c243237c56411f9))
+
 ## [1.0.4](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.3...v1.0.4) (2026-12-19)
 
 ### 🐛 Bug Fixes
