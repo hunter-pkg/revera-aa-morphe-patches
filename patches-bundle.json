@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T06:43:31",
-  "description": "## [1.0.3](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.2...v1.0.3) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **Spotify (Revera-AA):** use Spotify bundle icon and Spotify (Revera-AA) bundle name ([d2d6179](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/d2d6179ecdfd409c56206bb1ec2b16a147212047))",
-  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.3/patches-1.0.3.mpp",
+  "created_at": "2026-12-19T08:20:41",
+  "description": "## [1.0.4](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.3...v1.0.4) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **Spotify (Revera-AA):** clarify direct GitHub APK download steps in Morphe ([852e697](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/852e6977a8a4cb073cf628e794fc8abb16908c76))",
+  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.4/patches-1.0.4.mpp",
   "signature_download_url": "",
-  "version": "1.0.3"
+  "version": "1.0.4"
 }
