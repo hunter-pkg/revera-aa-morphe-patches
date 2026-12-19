@@ -23,7 +23,7 @@ private val reveraAA = Compatibility(
     targets = listOf(
         AppTarget(
             version = LATEST_REVERA_AA_VERSION,
-            description = "Latest official release: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+            description = "Download Revera-ARMv8.apk (arm64) from https://github.com/hunter-pkg/Revera-AA/releases/latest then tap No, I already have it.",
         ),
         AppTarget(
             version = null,
