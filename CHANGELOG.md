@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.2...v1.0.3) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Spotify (Revera-AA):** use Spotify bundle icon and Spotify (Revera-AA) bundle name ([d2d6179](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/d2d6179ecdfd409c56206bb1ec2b16a147212047))
+
 ## [1.0.2](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.1...v1.0.2) (2026-12-19)
 
 ### 🐛 Bug Fixes
