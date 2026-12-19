@@ -30,11 +30,12 @@ jobs:
           CUR="$(sed -n 's/^private const val LATEST_REVERA_AA_VERSION = "\(.*\)"/\1/p' "$FILE")"
           echo "Latest=$LATEST Current=$CUR"
           if [ -n "$LATEST" ] && [ -n "$CUR" ] && [ "$LATEST" != "$CUR" ]; then
+            git checkout main
             sed -i "s/^private const val LATEST_REVERA_AA_VERSION = \".*\"/private const val LATEST_REVERA_AA_VERSION = \"$LATEST\"/" "$FILE"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add "$FILE"
-            git commit -m "bump: support Revera-AA v$LATEST"
+            git commit -m "bump(Spotify (Revera-AA)): support Revera-AA v$LATEST"
             git push origin main
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else

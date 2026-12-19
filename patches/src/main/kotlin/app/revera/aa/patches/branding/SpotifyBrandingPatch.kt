@@ -15,9 +15,9 @@ private const val APP_NAME = "Spotify"
 private const val LATEST_REVERA_AA_VERSION = "1.1.5"
 
 private val reveraAA = Compatibility(
-    name = "Revera-AA",
+    name = "Spotify (Revera-AA)",
     packageName = "app.revera.aa",
-    description = "Independent Android Auto fork of Revera with extensive bug fixes that also works seamlessly on Android phones. Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+    description = "Ad free Spotify client for Android Auto and Android phones (independent Revera-AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
     apkFileType = ApkFileType.APK,
     appIconColor = 0x1ED760,
     targets = listOf(
