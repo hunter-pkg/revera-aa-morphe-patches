@@ -23,7 +23,6 @@ private val reveraAA = Compatibility(
     targets = listOf(
         AppTarget(
             version = LATEST_REVERA_AA_VERSION,
-            description = "Download Revera-ARMv8.apk (arm64) from https://github.com/hunter-pkg/Revera-AA/releases/latest then tap No, I already have it.",
         ),
         AppTarget(
             version = null,
@@ -160,6 +159,20 @@ val spotifyBrandingPatch = patch(
             }
         }
         check(patchedIcons > 0) { "Revera-AA adaptive launcher icons were not found" }
+
+        val morpheUpdateNotice =
+            "This app is patched with Morphe. Do not uninstall. Open Morphe Manager to download and patch the latest Revera AA update so your login and Spotify icon stay intact."
+        decode("res/values*/strings.xml").forEach { path ->
+            document(path).use { doc ->
+                val nodes = doc.getElementsByTagName("string")
+                for (i in 0 until nodes.length) {
+                    val el = nodes.item(i) as? Element ?: continue
+                    if (el.getAttribute("name") == "sys_update_conflict") {
+                        el.textContent = morpheUpdateNotice
+                    }
+                }
+            }
+        }
         replace("res/drawable/ic_launcher_monochrome.xml", markVector("#FFFFFFFF"))
         replace("res/drawable/msp_ic_notification.xml", spotifyNotification)
     }
