@@ -1,10 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.1** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Revera-AA (app.revera.aa)
+
+**Supported versions:** `1.1.5`
 
 | Patch | Details |
 |---|---|

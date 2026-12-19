@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-19)
+
+### 🚀 Updated App Support
+
+* target Revera-AA v1.1.5 and auto sync future GitHub releases ([ffd0e50](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/ffd0e50034d32c19f94979e08849c767df8ffeb2))
+
 ## 1.0.0 (2026-12-19)
 
 ### ✨ New Features
