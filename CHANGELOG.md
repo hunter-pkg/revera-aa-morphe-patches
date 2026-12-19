@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.5...v1.0.6) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Spotify (Revera-AA):** remove manual download note and add Morphe update conflict notice ([88da652](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/88da6521bfa52b833fcba562a6b6c78f612bdaaf))
+
 ## [1.0.5](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.4...v1.0.5) (2026-12-19)
 
 ### 🐛 Bug Fixes
