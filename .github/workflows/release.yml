@@ -2,6 +2,8 @@ name: Release
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
   push:
 
 jobs:
@@ -18,6 +20,26 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Sync latest Revera-AA release
+        id: sync
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          LATEST="$(curl -fsSL https://api.github.com/repos/hunter-pkg/Revera-AA/releases/latest | jq -r '.tag_name // empty' | sed 's/^v//')"
+          FILE="patches/src/main/kotlin/app/revera/aa/patches/branding/SpotifyBrandingPatch.kt"
+          CUR="$(sed -n 's/^private const val LATEST_REVERA_AA_VERSION = "\(.*\)"/\1/p' "$FILE")"
+          echo "Latest=$LATEST Current=$CUR"
+          if [ -n "$LATEST" ] && [ -n "$CUR" ] && [ "$LATEST" != "$CUR" ]; then
+            sed -i "s/^private const val LATEST_REVERA_AA_VERSION = \".*\"/private const val LATEST_REVERA_AA_VERSION = \"$LATEST\"/" "$FILE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$FILE"
+            git commit -m "bump: support Revera-AA v$LATEST"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Java
         uses: actions/setup-java@v6
