@@ -1,24 +1,24 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "patches": [
     {
       "name": "Spotify branding",
-      "description": "Renames Revera-AA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark.",
+      "description": "Renames IMA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark.",
       "default": true,
       "category": null,
       "compatiblePackages": [
         {
           "packageName": "app.revera.aa",
-          "name": "Spotify (Revera-AA)",
-          "description": "Ad free Spotify client for Android Auto and Android phones (independent Revera-AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+          "name": "Spotify (IMA)",
+          "description": "Ad free Spotify client for Android Auto and Android phones (independent IMA / formerly Revera-AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
           "apkFileType": "APK",
           "appIconColor": "#1ED760",
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.1.9",
+              "version": "1.2.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -29,7 +29,7 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": null,
-              "description": "Any other Revera-AA APK from https://github.com/hunter-pkg/Revera-AA/releases"
+              "description": "Any other IMA APK from https://github.com/hunter-pkg/Revera-AA/releases"
             }
           ]
         }

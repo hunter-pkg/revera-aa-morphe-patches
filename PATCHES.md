@@ -1,15 +1,15 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.10** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.11** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
-## Spotify (Revera-AA) (app.revera.aa)
+## Spotify (IMA) (app.revera.aa)
 
-**Supported versions:** `1.1.9`
+**Supported versions:** `1.2.0`
 
 | Patch | Details |
 |---|---|
-| **Spotify branding** | Renames Revera-AA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark. |
+| **Spotify branding** | Renames IMA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark. |
 
 ---
