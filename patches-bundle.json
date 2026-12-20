@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T11:54:12",
-  "description": "## [1.0.10](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.9...v1.0.10) (2026-12-20)\n\n### 🚀 Updated App Support\n\n* **Spotify (Revera-AA):** support Revera-AA v1.1.9 ([9e58dcd](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/9e58dcd20214ef35a80544f77e1241a061c0ddb4))",
-  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.10/patches-1.0.10.mpp",
+  "created_at": "2026-12-20T19:20:06",
+  "description": "## [1.0.11](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.10...v1.0.11) (2026-12-20)\n\n### 🚀 Updated App Support\n\n* **Spotify (IMA):** support IMA v1.2.0 ([791d6d8](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/791d6d88a2bc821ab040e09dfec3ab6f181c7833))",
+  "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.11/patches-1.0.11.mpp",
   "signature_download_url": "",
-  "version": "1.0.10"
+  "version": "1.0.11"
 }
