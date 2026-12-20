@@ -1,3 +1,9 @@
+## [1.0.8](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.7...v1.0.8) (2026-12-20)
+
+### 🚀 Updated App Support
+
+* **Spotify (Revera-AA):** support Revera-AA v1.1.7 ([63cb1ed](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/63cb1ed15052696f9501ac63b0d3f70b5e5b3d7f))
+
 ## [1.0.7](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.6...v1.0.7) (2026-12-19)
 
 ### 🚀 Updated App Support
