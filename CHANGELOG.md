@@ -1,3 +1,9 @@
+## [1.0.12](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.11...v1.0.12) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **Spotify (IMA):** rename patch source to IMA and update website link ([a608dc6](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/a608dc66e72b64dd488270aaf11b12e5e06847fe))
+
 ## [1.0.11](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.10...v1.0.11) (2026-12-20)
 
 ### 🚀 Updated App Support
