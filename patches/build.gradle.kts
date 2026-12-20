@@ -14,12 +14,12 @@ group = "app.revera.aa.patches"
 
 patches {
     about {
-        name = "Spotify (Revera-AA) Patches"
-        description = "Spotify branding patches for Revera-AA, an independent Android Auto fork of Revera with extensive bug fixes that also works seamlessly on Android phones."
+        name = "Spotify (IMA) Patches"
+        description = "Spotify branding patches for IMA (formerly Revera AA), an independent Android Auto fork of Revera with extensive bug fixes that also works seamlessly on Android phones."
         source = "https://github.com/hunter-pkg/revera-aa-morphe-patches"
         author = "hunter-pkg"
         contact = "https://github.com/hunter-pkg/revera-aa-morphe-patches/issues"
-        website = "https://hunter-pkg.github.io/Revera-AA/"
+        website = "https://hunter-pkg.github.io/IMA/"
         license = "GPLv3"
     }
 }

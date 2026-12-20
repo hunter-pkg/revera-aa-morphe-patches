@@ -100,7 +100,7 @@ val spotifyBrandingPatch = patch(
     execute {
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element
-                ?: error("Revera-AA manifest has no application element")
+                ?: error("IMA manifest has no application element")
             application.setAttributeNS(ANDROID_NAMESPACE, "android:label", APP_NAME)
 
             val receivers = manifest.getElementsByTagName("receiver")
@@ -129,12 +129,12 @@ val spotifyBrandingPatch = patch(
                     }
             }
         }
-        check(foundAppName) { "Revera-AA app_name string was not found" }
+        check(foundAppName) { "IMA app_name string was not found" }
 
         fun replace(path: String, content: String, required: Boolean = false) {
             val file = resourceFile(path)
             if (file.exists()) file.writeText(content)
-            else check(!required) { "$path was not found in Revera-AA" }
+            else check(!required) { "$path was not found in IMA" }
         }
 
         val foreground = markVector("#1ED760")
@@ -158,7 +158,7 @@ val spotifyBrandingPatch = patch(
                 patchedIcons++
             }
         }
-        check(patchedIcons > 0) { "Revera-AA adaptive launcher icons were not found" }
+        check(patchedIcons > 0) { "IMA adaptive launcher icons were not found" }
 
         val morpheUpdateNotice =
             "This app is patched with Morphe. Do not uninstall. Open Morphe Manager to download and patch the latest IMA update so your login and Spotify icon stay intact."
