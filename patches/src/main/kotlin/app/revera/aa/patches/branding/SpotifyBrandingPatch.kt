@@ -12,12 +12,12 @@ import org.w3c.dom.Element
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val APP_NAME = "Spotify"
 
-private const val LATEST_REVERA_AA_VERSION = "1.1.9"
+private const val LATEST_REVERA_AA_VERSION = "1.2.0"
 
 private val reveraAA = Compatibility(
-    name = "Spotify (Revera-AA)",
+    name = "Spotify (IMA)",
     packageName = "app.revera.aa",
-    description = "Ad free Spotify client for Android Auto and Android phones (independent Revera-AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+    description = "Ad free Spotify client for Android Auto and Android phones (independent IMA / formerly Revera-AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
     apkFileType = ApkFileType.APK,
     appIconColor = 0x1ED760,
     targets = listOf(
@@ -27,7 +27,7 @@ private val reveraAA = Compatibility(
         AppTarget(
             version = null,
             isExperimental = true,
-            description = "Any other Revera-AA APK from https://github.com/hunter-pkg/Revera-AA/releases",
+            description = "Any other IMA APK from https://github.com/hunter-pkg/Revera-AA/releases",
         ),
     ),
 )
@@ -88,11 +88,11 @@ private val spotifyNotification = """
     </vector>
 """.trimIndent() + "\n"
 
-/** Renames Revera-AA to Spotify and replaces launcher, themed, splash, widget and notification icons. */
+/** Renames IMA to Spotify and replaces launcher, themed, splash, widget and notification icons. */
 @Suppress("unused")
 val spotifyBrandingPatch = patch(
     name = "Spotify branding",
-    description = "Renames Revera-AA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark.",
+    description = "Renames IMA to Spotify and replaces the launcher (all color variants), themed, splash, widget and notification icons with the Spotify mark.",
     default = true,
 ) {
     compatibleWith(reveraAA)
@@ -161,7 +161,7 @@ val spotifyBrandingPatch = patch(
         check(patchedIcons > 0) { "Revera-AA adaptive launcher icons were not found" }
 
         val morpheUpdateNotice =
-            "This app is patched with Morphe. Do not uninstall. Open Morphe Manager to download and patch the latest Revera AA update so your login and Spotify icon stay intact."
+            "This app is patched with Morphe. Do not uninstall. Open Morphe Manager to download and patch the latest IMA update so your login and Spotify icon stay intact."
         decode("res/values*/strings.xml").forEach { path ->
             document(path).use { doc ->
                 val nodes = doc.getElementsByTagName("string")
@@ -175,5 +175,12 @@ val spotifyBrandingPatch = patch(
         }
         replace("res/drawable/ic_launcher_monochrome.xml", markVector("#FFFFFFFF"))
         replace("res/drawable/msp_ic_notification.xml", spotifyNotification)
+        val spotifySplash = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <inset xmlns:android="http://schemas.android.com/apk/res/android"
+                android:drawable="@drawable/ic_launcher_foreground"
+                android:inset="22%" />
+        """.trimIndent() + "\n"
+        replace("res/drawable/splash_icon.xml", spotifySplash)
     }
 }
