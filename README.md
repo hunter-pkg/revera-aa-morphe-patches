@@ -20,7 +20,7 @@ Download official IMA APKs from **[IMA Website](https://hunter-pkg.github.io/IMA
 
 Tap the button below, or manually add `https://github.com/hunter-pkg/revera-aa-morphe-patches` as a patch source in Morphe Manager:
 
-<a href="https://morphe.software/add-source?github=hunter-pkg/revera-aa-morphe-patches">
+<a href="https://morphe.software/add-source?github=hunter-pkg/revera-aa-morphe-patches&name=Spotify+%28IMA%29">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
