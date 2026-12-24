@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.13** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.14** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Spotify (IMA) (app.revera.aa)
 
-**Supported versions:** `1.2.1`
+**Supported versions:** `1.2.2`
 
 | Patch | Details |
 |---|---|
