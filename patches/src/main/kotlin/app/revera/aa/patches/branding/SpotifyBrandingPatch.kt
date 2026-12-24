@@ -12,7 +12,7 @@ import org.w3c.dom.Element
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val APP_NAME = "Spotify"
 
-private const val LATEST_REVERA_AA_VERSION = "1.2.1"
+private const val LATEST_REVERA_AA_VERSION = "1.2.2"
 
 private val reveraAA = Compatibility(
     name = "Spotify (IMA)",
