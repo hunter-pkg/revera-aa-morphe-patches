@@ -3,7 +3,7 @@ name: Release
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 */2 * * *'
   push:
 
 jobs:
@@ -24,23 +24,49 @@ jobs:
       - name: Sync latest IMA release
         id: sync
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          LATEST="$(curl -fsSL https://api.github.com/repos/hunter-pkg/Revera-AA/releases/latest | jq -r '.tag_name // empty' | sed 's/^v//')"
+          set -euo pipefail
+
+          LATEST=""
+          SOURCE_REPO=""
+          for REPO in "hunter-pkg/Revera-AA" "hunter-pkg/IMA-Music"; do
+            TAG="$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+              "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null \
+              | jq -r '.tag_name // empty' | sed 's/^[vV]//')" || true
+            if [ -n "$TAG" ]; then
+              LATEST="$TAG"
+              SOURCE_REPO="$REPO"
+              break
+            fi
+          done
+
           FILE="patches/src/main/kotlin/app/revera/aa/patches/branding/SpotifyBrandingPatch.kt"
           CUR="$(sed -n 's/^private const val LATEST_REVERA_AA_VERSION = "\(.*\)"/\1/p' "$FILE")"
-          echo "Latest=$LATEST Current=$CUR"
-          if [ -n "$LATEST" ] && [ -n "$CUR" ] && [ "$LATEST" != "$CUR" ]; then
-            git checkout main
-            sed -i "s/^private const val LATEST_REVERA_AA_VERSION = \".*\"/private const val LATEST_REVERA_AA_VERSION = \"$LATEST\"/" "$FILE"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$FILE"
-            git commit -m "bump(Spotify (IMA)): support IMA v$LATEST"
-            git push origin main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
+          echo "Latest=$LATEST (from ${SOURCE_REPO:-none}) Current=$CUR"
+
+          if [ -z "$LATEST" ] || [ -z "$CUR" ] || [ "$LATEST" = "$CUR" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+
+          if ! python3 .github/scripts/check_morphe_link.py "$LATEST"; then
+            echo "Holding Morphe patch release for IMA v$LATEST until Morphe resolves to GitHub or Uptodown."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git checkout main
+          sed -i "s/^private const val LATEST_REVERA_AA_VERSION = \".*\"/private const val LATEST_REVERA_AA_VERSION = \"$LATEST\"/" "$FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE"
+          git commit -m "bump(Spotify (IMA)): support IMA v$LATEST"
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Setup Java
         uses: actions/setup-java@v6
