@@ -298,11 +298,11 @@ def index_row(index, app_name, package_name, count, labels):
     icon = app_icon(package_name, 24, inline=True)
     if icon:
         app_cell = f"{icon} {app_cell}"
-    version_cell = ", ".join(f"`{escape(label)}`" for label in labels) if labels else "—"
+    version_cell = ", ".join(f"`{escape(label)}`" for label in labels) if labels else "·"
     package_cell = (
         f"[`{escape(package_name, quote=False)}`]({play_store_link(package_name)})"
         if package_name
-        else "—"
+        else "·"
     )
     return f"| {index} | {app_cell} | {count} | {version_cell} | {package_cell} |"
 
@@ -351,7 +351,7 @@ def build_patches_doc():
     sections = [
         "# Patches",
         "",
-        f"> Generated from `patches-list.json` — **v{ver}** (`{branch}`) · "
+        f"> Generated from `patches-list.json` · **v{ver}** (`{branch}`) · "
         f"{totals_label()} · "
         f"back to [README](README.md)",
         "",
