@@ -34,7 +34,7 @@ Tap the button below, or manually add `https://github.com/hunter-pkg/revera-aa-m
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Spotify (IMA)**](PATCHES.md#spotify-ima-appreveraaa) | 1 | `1.2.2` | [`app.revera.aa`](https://play.google.com/store/apps/details?id=app.revera.aa) |
+| 1 | [**Spotify (IMA)**](PATCHES.md#spotify-ima-appreveraaa) | 1 | `1.2.2` | [`app.revera.aa`](https://github.com/hunter-pkg/Revera-AA/releases/latest) |
 <!-- PATCHES_END -->
 
 ## Credits & License
