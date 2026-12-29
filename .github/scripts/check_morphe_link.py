@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify api.morphe.software resolves an IMA version directly to GitHub or Uptodown."""
+"""Verify api.morphe.software resolves an IMA version directly to GitHub."""
 
 import subprocess
 import sys
@@ -17,8 +17,6 @@ def is_direct_location(location: str, expected_version: str) -> bool:
     if parsed.scheme.lower() != "https" or not parsed.hostname:
         return False
     host = parsed.hostname.lower()
-    if host == "uptodown.com" or host.endswith(".uptodown.com"):
-        return parsed.path.rstrip("/").endswith("-x")
     if host == "github.com":
         segs = [s for s in parsed.path.split("/") if s]
         if len(segs) < 2:
