@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-29T19:09:59",
-  "description": "## [1.0.18](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.17...v1.0.18) (2026-12-29)\n\n### Updated App Support\n\n* **Spotify (IMA):** support IMA v1.3.2 ([5568d38](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/5568d3885e677e124f716320cb60021b639719f2))",
+  "description": "* Fixed the Previous button failing to switch back to the previous track when a song falls back to Spotify playback.",
   "download_url": "https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/download/v1.0.18/patches-1.0.18.mpp",
   "signature_download_url": "",
   "version": "1.0.18"
