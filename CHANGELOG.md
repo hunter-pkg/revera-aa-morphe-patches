@@ -1,3 +1,9 @@
+## [1.0.15](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.14...v1.0.15) (2026-12-29)
+
+### Updated App Support
+
+* **Spotify (IMA):** support IMA v1.3.1 ([60347a4](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/60347a448e85709a83140194176797e9c81d2a4e))
+
 ## [1.0.14](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.13...v1.0.14) (2026-12-24)
 
 ### Updated App Support
