@@ -68,7 +68,7 @@ private val spotifyAdaptiveIcon = """
     <?xml version="1.0" encoding="utf-8"?>
     <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
         <background android:drawable="@drawable/ic_launcher_background" />
-        <foreground android:drawable="@drawable/ic_launcher_foreground" />
+        <foreground android:drawable="$foregroundRef" />
         <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
     </adaptive-icon>
 """.trimIndent() + "\n"
@@ -135,36 +135,58 @@ val spotifyBrandingPatch = patch(
         }
         check(foundAppName) { "IMA app_name string was not found" }
 
-        fun replace(path: String, content: String, required: Boolean = false) {
+        fun replace(path: String, content: String, required: Boolean = false): Boolean {
             val name = path.substringAfterLast('/')
-            val decoded = runCatching { decode("res/drawable*/$name") }.getOrDefault(emptySet())
+            val decoded = runCatching { decode("res/drawable/$name") }.getOrDefault(emptySet())
+                .ifEmpty { runCatching { decode("res/drawable*/$name") }.getOrDefault(emptySet()) }
             if (decoded.isNotEmpty()) {
                 decoded.forEach { resourceFile(it).writeText(content) }
-                return
+                return true
             }
             val file = resourceFile(path)
-            if (file.exists()) file.writeText(content)
-            else check(!required) { "$path was not found in IMA" }
+            if (file.exists()) {
+                file.writeText(content)
+                return true
+            }
+            check(!required) { "$path was not found in IMA" }
+            return false
         }
 
         val foreground = markVector("#1ED760")
-        replace("res/drawable/ic_launcher_foreground.xml", foreground, required = true)
-        listOf("blue", "purple", "pink", "orange").forEach {
-            replace("res/drawable/ic_launcher_foreground_$it.xml", foreground)
-        }
+        val patchedForegrounds = listOf(
+            "ic_launcher_foreground",
+            "ic_launcher_foreground_blue",
+            "ic_launcher_foreground_purple",
+            "ic_launcher_foreground_pink",
+            "ic_launcher_foreground_orange",
+        ).filter { name -> replace("res/drawable/$name.xml", foreground) }
+        val primaryForeground = patchedForegrounds.firstOrNull()
+            ?: error("No IMA launcher foreground drawable was found")
+        val foregroundRef = "@drawable/$primaryForeground"
 
-        replace("res/drawable/ic_launcher_background.xml", spotifyBackground, required = true)
-        replace("res/drawable/ic_launcher_aa_background.xml", spotifyBackground)
+        val patchedBackgrounds = listOf(
+            "ic_launcher_background",
+            "ic_launcher_aa_background",
+        ).filter { name -> replace("res/drawable/$name.xml", spotifyBackground) }
+        val primaryBackground = patchedBackgrounds.firstOrNull()
+            ?: error("No IMA launcher background drawable was found")
+        val backgroundRef = "@drawable/$primaryBackground"
+
+        val hasMonochrome = replace("res/drawable/ic_launcher_monochrome.xml", markVector("#FFFFFFFF"))
+        replace("res/drawable/msp_ic_notification.xml", spotifyNotification)
+
         var patchedIcons = 0
         decode("res/mipmap*/ic_launcher*.xml").forEach { path ->
             document(path).use { doc ->
                 if (doc.documentElement?.tagName != "adaptive-icon") return@use
                 (doc.getElementsByTagName("background").item(0) as? Element)
-                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_background")
+                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", backgroundRef)
                 (doc.getElementsByTagName("foreground").item(0) as? Element)
-                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_foreground")
-                (doc.getElementsByTagName("monochrome").item(0) as? Element)
-                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_monochrome")
+                    ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", foregroundRef)
+                if (hasMonochrome) {
+                    (doc.getElementsByTagName("monochrome").item(0) as? Element)
+                        ?.setAttributeNS(ANDROID_NAMESPACE, "android:drawable", "@drawable/ic_launcher_monochrome")
+                }
                 patchedIcons++
             }
         }
@@ -183,12 +205,10 @@ val spotifyBrandingPatch = patch(
                 }
             }
         }
-        replace("res/drawable/ic_launcher_monochrome.xml", markVector("#FFFFFFFF"))
-        replace("res/drawable/msp_ic_notification.xml", spotifyNotification)
         val spotifySplash = """
             <?xml version="1.0" encoding="utf-8"?>
             <inset xmlns:android="http://schemas.android.com/apk/res/android"
-                android:drawable="@drawable/ic_launcher_foreground"
+                android:drawable="$foregroundRef"
                 android:inset="22%" />
         """.trimIndent() + "\n"
         replace("res/drawable/splash_icon.xml", spotifySplash)
