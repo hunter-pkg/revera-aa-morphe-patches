@@ -30,11 +30,11 @@ Tap the button below, or manually add `https://github.com/hunter-pkg/revera-aa-m
 ## Patches List
 
 <!-- PATCHES_START -->
-> **[v1.0.17](https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/tag/v1.0.17)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.18](https://github.com/hunter-pkg/revera-aa-morphe-patches/releases/tag/v1.0.18)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Spotify (IMA)**](PATCHES.md#spotify-ima-appreveraaa) | 1 | `1.3.1`, `1.2.2` | [`app.revera.aa`](https://play.google.com/store/apps/details?id=app.revera.aa) |
+| 1 | [**Spotify (IMA)**](PATCHES.md#spotify-ima-appreveraaa) | 1 | `1.3.2`, `1.2.2` | [`app.revera.aa`](https://play.google.com/store/apps/details?id=app.revera.aa) |
 <!-- PATCHES_END -->
 
 ## Credits & License
