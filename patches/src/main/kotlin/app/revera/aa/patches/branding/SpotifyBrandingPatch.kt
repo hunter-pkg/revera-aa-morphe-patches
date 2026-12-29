@@ -17,12 +17,13 @@ private const val LATEST_REVERA_AA_VERSION = "1.3.1"
 private val reveraAA = Compatibility(
     name = "Spotify (IMA)",
     packageName = "app.revera.aa",
-    description = "Ad free Spotify client for Android Auto and Android phones (independent IMA Music client with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+    description = "Ad free Spotify client for Android Auto and Android phones. If Morphe shows Continue to Google right after a new release, wait a few hours until the direct GitHub link appears (or download from https://github.com/hunter-pkg/Revera-AA/releases/latest).",
     apkFileType = ApkFileType.APK,
     appIconColor = 0x1ED760,
     targets = listOf(
         AppTarget(
             version = LATEST_REVERA_AA_VERSION,
+            description = "If Morphe opens Google instead of GitHub, wait a few hours for the direct GitHub link to appear.",
         ),
         AppTarget(
             version = "1.2.2",
@@ -135,6 +136,12 @@ val spotifyBrandingPatch = patch(
         check(foundAppName) { "IMA app_name string was not found" }
 
         fun replace(path: String, content: String, required: Boolean = false) {
+            val name = path.substringAfterLast('/')
+            val decoded = runCatching { decode("res/drawable*/$name") }.getOrDefault(emptySet())
+            if (decoded.isNotEmpty()) {
+                decoded.forEach { resourceFile(it).writeText(content) }
+                return
+            }
             val file = resourceFile(path)
             if (file.exists()) file.writeText(content)
             else check(!required) { "$path was not found in IMA" }
