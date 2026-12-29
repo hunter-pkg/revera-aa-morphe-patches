@@ -1,3 +1,9 @@
+## [1.0.16](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.15...v1.0.16) (2026-12-29)
+
+### Bug Fixes
+
+* **Spotify (IMA):** decode drawable icons before patching on Morphe Patcher 2.10 ([2644859](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/26448591181bfefa3d0c0090392d0c93e38edff6))
+
 ## [1.0.15](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.14...v1.0.15) (2026-12-29)
 
 ### Updated App Support
