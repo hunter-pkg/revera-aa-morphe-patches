@@ -1,3 +1,10 @@
+## [1.0.17](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.16...v1.0.17) (2026-12-29)
+
+### Bug Fixes
+
+* **Spotify (IMA):** fall back to existing launcher foreground drawable on IMA 1.3.1 ([d9a2e60](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/d9a2e605d2b74975d8517581d2ac1e0e7396e06e))
+* **Spotify (IMA):** remove unused adaptive icon template breaking build ([cd42f9e](https://github.com/hunter-pkg/revera-aa-morphe-patches/commit/cd42f9ea82586fe8d691fbb0f3024792bfa8f14b))
+
 ## [1.0.16](https://github.com/hunter-pkg/revera-aa-morphe-patches/compare/v1.0.15...v1.0.16) (2026-12-29)
 
 ### Bug Fixes
