@@ -54,9 +54,7 @@ jobs:
           fi
 
           if ! python3 .github/scripts/check_morphe_link.py "$LATEST"; then
-            echo "Holding Morphe patch release for IMA v$LATEST until Morphe resolves to GitHub or Uptodown."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "Warning: api.morphe.software has not indexed IMA v$LATEST directly yet; proceeding with patch release while in app updater waits for resolution."
           fi
 
           git checkout main

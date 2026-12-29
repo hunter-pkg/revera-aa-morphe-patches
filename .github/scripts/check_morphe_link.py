@@ -70,7 +70,7 @@ def check_abi(version: str, abi: str) -> bool:
     for _ in range(6):
         status, nxt = head_hop(current)
         if nxt is None:
-            ok = hops > 0 and is_direct_location(current, version)
+            ok = hops > 0 and status is not None and 200 <= status < 400 and is_direct_location(current, version)
             print(f"[{abi}] final={current} (status={status}, hops={hops}) -> {'OK' if ok else 'BLOCKED'}")
             return ok
         nxt_host = (urlparse(nxt).hostname or "").lower()

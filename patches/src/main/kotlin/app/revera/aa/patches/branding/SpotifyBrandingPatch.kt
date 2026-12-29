@@ -12,17 +12,20 @@ import org.w3c.dom.Element
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val APP_NAME = "Spotify"
 
-private const val LATEST_REVERA_AA_VERSION = "1.2.2"
+private const val LATEST_REVERA_AA_VERSION = "1.3.1"
 
 private val reveraAA = Compatibility(
     name = "Spotify (IMA)",
     packageName = "app.revera.aa",
-    description = "Ad free Spotify client for Android Auto and Android phones (independent IMA / formerly Revera AA fork with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
+    description = "Ad free Spotify client for Android Auto and Android phones (independent IMA Music client with extensive bug fixes). Download official APKs: https://github.com/hunter-pkg/Revera-AA/releases/latest",
     apkFileType = ApkFileType.APK,
     appIconColor = 0x1ED760,
     targets = listOf(
         AppTarget(
             version = LATEST_REVERA_AA_VERSION,
+        ),
+        AppTarget(
+            version = "1.2.2",
         ),
         AppTarget(
             version = null,
